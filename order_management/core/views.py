@@ -35,3 +35,8 @@ class OrderViewSet(viewsets.ModelViewSet):
         if self.action == 'create':
             return [IsCustomer()]
         return super().get_permissions()
+
+class CustomerViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = RegisterSerializer
+    permission_classes = [IsAdmin]    
